@@ -23,7 +23,7 @@ resources:
 images:
   - name: governed-llm-gateway
     newName: ghcr.io/flam7791/governed-llm-gateway
-    newTag: "0.4.0"
+    newTag: "0.5.3"
   - name: policy-evidence-mcp
     newName: ghcr.io/flam7791/policy-evidence-mcp
     newTag: "0.5.1"
