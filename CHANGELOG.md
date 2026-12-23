@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.6.2 (2026-12)
+
+- Components: governed-llm-gateway 0.5.3 (from 0.4.0). It masks phone numbers, IBANs and email
+  addresses that 0.4.0 sent to external models as they were: international numbers with a
+  bracketed part, Italian and Spanish mobiles without a country code, IBANs in lower case. It also
+  brings Mistral AI as a provider, not used by the configurations here. Pinned in
+  `components.env`, the Kubernetes base and the Azure deployment; the end-to-end smoke test
+  decides whether it ships.
+- `aief check --strict` in CI.
+
 ## 0.6.1 (2026-10)
 
 - Components: policy-evidence-mcp 0.5.1 (from 0.4.1). It adds the `list` answer format for the

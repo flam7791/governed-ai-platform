@@ -6,8 +6,8 @@ abstract: "The governed AI components (LLM gateway, MCP evidence server, agent r
 authors:
   - given-names: Flavio
     family-names: Mericio
-version: 0.6.1
-date-released: "2026-10-16"
+version: 0.6.2
+date-released: "2026-12-22"
 license: MIT
 repository-code: "https://github.com/flam7791/governed-ai-platform"
 url: "https://github.com/flam7791/governed-ai-platform"
