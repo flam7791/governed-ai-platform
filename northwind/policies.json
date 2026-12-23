@@ -1,0 +1,35 @@
+{
+  "policies": [
+    {"id": "POL-01", "title": "AI Use Policy", "version": "2.0", "status": "approved", "owner": "Chief Data and AI Officer", "approver": "AI Governance Council", "approved_on": "2026-03-02", "review_months": 12, "attestation": true,
+     "requirements": [
+       {"id": "R01", "text": "Every AI system has a named accountable owner.", "refs": ["ISO/IEC 42001"]},
+       {"id": "R02", "text": "No AI use is a practice prohibited by the EU AI Act.", "refs": ["EU AI Act Art. 5"]},
+       {"id": "R03", "text": "Staff who use AI complete AI literacy training.", "refs": ["EU AI Act Art. 4"]}]},
+    {"id": "POL-02", "title": "AI Model and Agent Risk Standard", "version": "1.1", "status": "approved", "owner": "Head of Model Risk", "approver": "AI Governance Council", "approved_on": "2026-04-13", "review_months": 12, "attestation": false,
+     "requirements": [
+       {"id": "R04", "text": "A material model is independently validated before use and once a year.", "refs": ["PRA SS1/23"]},
+       {"id": "R05", "text": "An agent never uses a high-impact tool without approval in a material process.", "refs": ["PRA SS1/23"]},
+       {"id": "R06", "text": "Every model call goes through the group gateway.", "refs": ["DORA Art. 28"]}]},
+    {"id": "POL-03", "title": "AI Value Standard", "version": "1.0", "status": "approved", "owner": "Chief Financial Officer", "approver": "AI Governance Council", "approved_on": "2026-05-04", "review_months": 12, "attestation": false,
+     "requirements": [
+       {"id": "R07", "text": "A scaled use case has value signed off by Finance.", "refs": ["Group finance manual"]},
+       {"id": "R08", "text": "A pilot is scaled, changed or stopped within six months.", "refs": ["Group finance manual"]}]}
+  ],
+  "controls": [
+    {"id": "C01", "title": "Monthly review of the AI register for systems without an owner", "requirements": ["R01"], "owner": "AI Governance Office", "type": "detective", "automated": true, "frequency_months": 1, "key": true},
+    {"id": "C02", "title": "AI Act screening of every use case", "requirements": ["R02"], "owner": "General Counsel", "type": "preventive", "automated": false, "frequency_months": 1, "key": true},
+    {"id": "C03", "title": "AI literacy completion report", "requirements": ["R03"], "owner": "Head of Learning", "type": "detective", "automated": true, "frequency_months": 1, "key": false},
+    {"id": "C04", "title": "Validation status of tier 1 models", "requirements": ["R04"], "owner": "Head of Model Risk", "type": "detective", "automated": false, "frequency_months": 1, "key": true},
+    {"id": "C05", "title": "Review of agent permissions and autonomy", "requirements": ["R05"], "owner": "Chief Information Security Officer", "type": "preventive", "automated": false, "frequency_months": 1, "key": true},
+    {"id": "C06", "title": "Reconciliation of the gateway ledger with the usage log", "requirements": ["R06"], "owner": "Head of AI Platform", "type": "detective", "automated": true, "frequency_months": 1, "key": true},
+    {"id": "C07", "title": "Finance sign-off of scaled use cases", "requirements": ["R07"], "owner": "Head of Group Controlling", "type": "detective", "automated": false, "frequency_months": 1, "key": false},
+    {"id": "C08", "title": "Pilots older than six months", "requirements": ["R08"], "owner": "AI Governance Office", "type": "detective", "automated": true, "frequency_months": 1, "key": false}
+  ],
+  "october_results": {"C01": "fail", "C02": "pass", "C03": "pass", "C04": "pass", "C05": "fail", "C06": "pass", "C07": "pass", "C08": "pass"},
+  "exceptions": [
+    {"id": "EX-01", "requirement": "R06", "business_unit": "Insurance", "reason": "The underwriting score runs on the insurer's own servers", "compensating_control": "Quarterly export of its decision log", "approved_by": "Chief Information Security Officer", "approved_on": "2026-06-01", "expires_on": "2026-12-20", "status": "active"}
+  ],
+  "issues": [
+    {"id": "ISS-01", "control": "C05", "raised_on": "2026-10-30", "due_on": "2026-11-20", "owner": "Head of Payments", "status": "open", "closed_on": ""}
+  ]
+}

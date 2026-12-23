@@ -1,0 +1,30 @@
+name: northwind
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  case:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: governed-ai-platform
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Check out the six tools at their pinned versions
+        run: |
+          grep -v '^#' governed-ai-platform/northwind/tools.env | while IFS='=' read -r repo tag; do
+            git clone -q --depth 1 --branch "$tag" "https://github.com/flam7791/$repo"
+          done
+          pip install -q ./governed-llm-gateway
+      - name: One company through six tools, with no contradiction between them
+        run: python governed-ai-platform/northwind/run_case.py --repos . --check-examples
+      - name: The committed board page is the one this run made
+        run: git -C governed-ai-platform diff --exit-code -- northwind/results
+      - name: The demo page builds and answers every option
+        run: python governed-ai-platform/site/demo_page.py --check --out _site

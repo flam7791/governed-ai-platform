@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.7.0 (2026-12)
+
+- **Added:** the [Northwind story](northwind/README.md): one fictional group, eight AI uses, six tools, each using what the
+  others produced. CI runs it at pinned versions and fails if two tools contradict each other.
+- **Added:** a [board page](https://flam7791.github.io/governed-ai-platform/) in the browser: leave a check out and see what the board would have approved.
+- The deployment and its component versions are unchanged.
+- README: the same short opening as every other project here.
+
 ## 0.6.2 (2026-12)
 
 - Components: governed-llm-gateway 0.5.3 (from 0.4.0). It masks phone numbers, IBANs and email

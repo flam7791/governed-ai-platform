@@ -1,0 +1,817 @@
+{
+ "_about": "The one description of the fictional company. Every tool's input is derived from this file or from another tool's output.",
+ "name": "Northwind Group (fictional bank and insurer)",
+ "as_of": "2026-11-30",
+ "eur_per_usd": 0.92,
+ "hourly_cost_eur": 48,
+ "providers": [
+  {
+   "id": "P-01",
+   "service": "Large language model API",
+   "critical_or_important": true,
+   "in_register": true,
+   "exit_plan_tested": null,
+   "data_location": "EU"
+  },
+  {
+   "id": "P-02",
+   "service": "Contact-centre voice analytics",
+   "critical_or_important": false,
+   "in_register": true,
+   "exit_plan_tested": null,
+   "data_location": "EU"
+  },
+  {
+   "id": "P-03",
+   "service": "Applicant tracking",
+   "critical_or_important": false,
+   "in_register": false,
+   "exit_plan_tested": null,
+   "data_location": "US"
+  }
+ ],
+ "use_cases": [
+  {
+   "id": "UC01",
+   "name": "Customer email drafting",
+   "unit": "Retail Bank",
+   "sponsor": "Chief Operating Officer",
+   "owner": "Head of Customer Care",
+   "purpose": "Drafts replies to customer emails; an adviser edits and sends every one.",
+   "stage": "pilot",
+   "live_since": "2026-08-03",
+   "stage_since": "2026-08-03",
+   "usage": {
+    "target_users": 60,
+    "active": 44,
+    "days_a_week": 3,
+    "tasks_a_day": 2,
+    "positive": 0.9,
+    "minutes_saved_assumed": 9,
+    "rating_share": 0.05
+   },
+   "llm": {
+    "team": "customer-care",
+    "model": "auto",
+    "policy": "mask_pii",
+    "budget_usd": 60,
+    "input_tokens": 900,
+    "output_tokens": 320,
+    "prompt": "Draft a polite reply to this customer. Her mobile is {phone} and her IBAN is {iban}. She asks about fee number {n}."
+   },
+   "costs": {
+    "build_budget": 42000,
+    "build_actual": 39500,
+    "fixed_per_month": 1250
+   },
+   "benefit": {
+    "id": "B01",
+    "kpi_id": "K-MAIL-MIN",
+    "kpi": "handling minutes per customer email",
+    "type": "efficiency",
+    "direction": "down",
+    "baseline": 14.0,
+    "control_baseline": 14.1,
+    "target": 8.0,
+    "unit_value": 0.8,
+    "minutes_per_unit": 1,
+    "annual_claim": 55000,
+    "treated": [
+     11.5,
+     9.8,
+     9.1,
+     8.8
+    ],
+    "control": [
+     13.9,
+     13.8,
+     13.7,
+     13.7
+    ],
+    "validated": {
+     "from": "2026-10",
+     "to": "2026-11",
+     "cash_per_month": null
+    }
+   },
+   "screening": {
+    "role": "provider_and_deployer",
+    "prohibited_practice": null,
+    "annex_iii_area": null,
+    "profiling": false,
+    "interacts_with_people": true,
+    "generates_synthetic_content": true,
+    "deepfake_published": false,
+    "emotion_recognition": "none"
+   },
+   "system": {
+    "type": "genai",
+    "use": "customer-service",
+    "customer_facing": false,
+    "personal_data": true,
+    "provider": "P-01",
+    "built_in_house": true,
+    "autonomy": "suggest"
+   },
+   "evidence": {
+    "C02": "2026-07-20",
+    "C03": "2026-11-05",
+    "C04": "2026-07-20",
+    "C11": "2026-07-01"
+   }
+  },
+  {
+   "id": "UC02",
+   "name": "Claims file summariser",
+   "unit": "Insurance",
+   "sponsor": "Chief Operating Officer",
+   "owner": "Head of Claims",
+   "purpose": "Summarises motor claim files for the handler, who decides.",
+   "stage": "pilot",
+   "live_since": "2026-08-03",
+   "stage_since": "2026-08-03",
+   "usage": {
+    "target_users": 50,
+    "active": 17,
+    "days_a_week": 2,
+    "tasks_a_day": 2,
+    "positive": 0.74,
+    "minutes_saved_assumed": 12,
+    "rating_share": 0.12
+   },
+   "llm": {
+    "team": "claims",
+    "model": "auto",
+    "policy": "local_if_pii",
+    "budget_usd": 40,
+    "input_tokens": 5200,
+    "output_tokens": 450,
+    "prompt": "Summarise motor claim {n} for the handler. Policyholder phone {phone}."
+   },
+   "costs": {
+    "build_budget": 38000,
+    "build_actual": 41000,
+    "fixed_per_month": 1100
+   },
+   "benefit": {
+    "id": "B02",
+    "kpi_id": "K-CLAIM-MIN",
+    "kpi": "reading minutes per claim file",
+    "type": "efficiency",
+    "direction": "down",
+    "baseline": 24.0,
+    "control_baseline": 24.2,
+    "target": 14.0,
+    "unit_value": 0.8,
+    "minutes_per_unit": 1,
+    "annual_claim": 24000,
+    "treated": [
+     21.0,
+     19.5,
+     18.6,
+     18.2
+    ],
+    "control": [
+     24.0,
+     23.9,
+     23.9,
+     23.8
+    ]
+   },
+   "screening": {
+    "role": "provider_and_deployer",
+    "prohibited_practice": null,
+    "annex_iii_area": null,
+    "profiling": false,
+    "interacts_with_people": true,
+    "generates_synthetic_content": true,
+    "deepfake_published": false,
+    "emotion_recognition": "none"
+   },
+   "system": {
+    "type": "genai",
+    "use": "operations",
+    "customer_facing": false,
+    "personal_data": true,
+    "provider": "P-01",
+    "built_in_house": true,
+    "autonomy": "suggest"
+   },
+   "evidence": {
+    "C02": "2026-07-22",
+    "C03": "2026-11-05",
+    "C04": "2026-07-22",
+    "C11": "2026-07-01"
+   }
+  },
+  {
+   "id": "UC03",
+   "name": "Contact-centre voice coaching",
+   "unit": "Retail Bank",
+   "sponsor": "Chief Operating Officer",
+   "owner": "Head of Customer Care",
+   "purpose": "Scores advisers' mood from their voice on calls and sends team leaders coaching tips.",
+   "stage": "pilot",
+   "live_since": "2026-07-06",
+   "stage_since": "2026-07-06",
+   "usage": {
+    "target_users": 40,
+    "active": 37,
+    "days_a_week": 5,
+    "tasks_a_day": 3,
+    "positive": 0.93,
+    "minutes_saved_assumed": 7,
+    "rating_share": 0.05
+   },
+   "llm": null,
+   "costs": {
+    "build_budget": 25000,
+    "build_actual": 24000,
+    "fixed_per_month": 900
+   },
+   "benefit": {
+    "id": "B03",
+    "kpi_id": "K-CALL-EUR",
+    "kpi": "cost per call, EUR",
+    "type": "cost",
+    "direction": "down",
+    "baseline": 6.4,
+    "control_baseline": 6.4,
+    "target": 4.5,
+    "unit_value": 1.0,
+    "annual_claim": 50000,
+    "treated": [
+     5.7,
+     5.1,
+     4.8,
+     4.6,
+     4.55
+    ],
+    "control": [
+     6.4,
+     6.38,
+     6.35,
+     6.35,
+     6.35
+    ],
+    "validated": {
+     "from": "2026-09",
+     "to": "2026-11",
+     "cash_per_month": null
+    }
+   },
+   "screening": {
+    "role": "deployer",
+    "prohibited_practice": null,
+    "annex_iii_area": null,
+    "profiling": true,
+    "interacts_with_people": false,
+    "generates_synthetic_content": false,
+    "deepfake_published": false,
+    "emotion_recognition": "workplace"
+   },
+   "system": {
+    "type": "ml",
+    "use": "workplace_emotion_recognition",
+    "customer_facing": false,
+    "personal_data": true,
+    "provider": "P-02",
+    "built_in_house": false,
+    "autonomy": "suggest"
+   },
+   "evidence": {
+    "C02": "2026-06-20",
+    "C03": "2026-11-05",
+    "C04": "2026-06-20"
+   }
+  },
+  {
+   "id": "UC04",
+   "name": "Service-desk assistant",
+   "unit": "Group Technology",
+   "sponsor": "Chief Information Officer",
+   "owner": "Head of Service Desk",
+   "purpose": "Answers service-desk questions from the technical manuals, with the page cited.",
+   "stage": "scaled",
+   "live_since": "2026-03-02",
+   "stage_since": "2026-07-01",
+   "usage": {
+    "target_users": 45,
+    "active": 38,
+    "days_a_week": 4,
+    "tasks_a_day": 2,
+    "positive": 0.86,
+    "minutes_saved_assumed": 6,
+    "rating_share": 0.05
+   },
+   "llm": {
+    "team": "service-desk",
+    "model": "auto",
+    "policy": "local_only",
+    "budget_usd": 40,
+    "input_tokens": 3100,
+    "output_tokens": 280,
+    "prompt": "Using the manual pages below, answer ticket {n} and cite the page."
+   },
+   "costs": {
+    "build_budget": 55000,
+    "build_actual": 52000,
+    "fixed_per_month": 1700
+   },
+   "benefit": {
+    "id": "B04",
+    "kpi_id": "K-TICKET-MIN",
+    "kpi": "minutes to resolve a ticket",
+    "type": "efficiency",
+    "direction": "down",
+    "baseline": 22.0,
+    "control_baseline": 22.0,
+    "target": 15.0,
+    "unit_value": 0.8,
+    "minutes_per_unit": 1,
+    "annual_claim": 75000,
+    "treated": [
+     20.0,
+     18.8,
+     17.6,
+     16.9,
+     16.4,
+     16.0,
+     15.8,
+     15.6,
+     15.5
+    ],
+    "control": [
+     21.9,
+     21.9,
+     21.8,
+     21.8,
+     21.8,
+     21.7,
+     21.7,
+     21.7,
+     21.6
+    ],
+    "validated": {
+     "from": "2026-08",
+     "to": "2026-11",
+     "cash_per_month": 3500
+    }
+   },
+   "screening": {
+    "role": "provider_and_deployer",
+    "prohibited_practice": null,
+    "annex_iii_area": null,
+    "profiling": false,
+    "interacts_with_people": true,
+    "generates_synthetic_content": true,
+    "deepfake_published": false,
+    "emotion_recognition": "none"
+   },
+   "system": {
+    "type": "genai",
+    "use": "internal-productivity",
+    "customer_facing": false,
+    "personal_data": false,
+    "provider": "P-01",
+    "built_in_house": true,
+    "autonomy": "suggest"
+   },
+   "evidence": {
+    "C02": "2026-02-20",
+    "C03": "2026-11-05",
+    "C04": "2026-02-20"
+   }
+  },
+  {
+   "id": "UC05",
+   "name": "CV screening",
+   "unit": "Human Resources",
+   "sponsor": "Chief People Officer",
+   "owner": "Head of Talent Acquisition",
+   "purpose": "Vendor tool that ranks applicants for recruiters.",
+   "stage": "pilot",
+   "live_since": "2026-06-01",
+   "stage_since": "2026-06-01",
+   "usage": {
+    "target_users": 30,
+    "active": 4,
+    "days_a_week": 1,
+    "tasks_a_day": 2,
+    "positive": 0.4,
+    "minutes_saved_assumed": 10,
+    "rating_share": 0.55
+   },
+   "llm": null,
+   "costs": {
+    "build_budget": 20000,
+    "build_actual": 19000,
+    "fixed_per_month": 1900
+   },
+   "benefit": {
+    "id": "B05",
+    "kpi_id": "K-SHORTLIST-H",
+    "kpi": "hours to a shortlist",
+    "type": "efficiency",
+    "direction": "down",
+    "baseline": 6.0,
+    "control_baseline": 6.0,
+    "target": 3.0,
+    "unit_value": 48.0,
+    "minutes_per_unit": 60,
+    "annual_claim": 45000,
+    "treated": [
+     5.8,
+     5.6,
+     5.5,
+     5.5,
+     5.4,
+     5.4
+    ],
+    "control": [
+     6.0,
+     5.9,
+     5.9,
+     5.9,
+     5.9,
+     5.9
+    ]
+   },
+   "screening": {
+    "role": "deployer",
+    "prohibited_practice": null,
+    "annex_iii_area": "4a_recruitment_selection",
+    "profiling": true,
+    "interacts_with_people": false,
+    "generates_synthetic_content": false,
+    "deepfake_published": false,
+    "emotion_recognition": "none",
+    "public_service_deployer": false
+   },
+   "system": {
+    "type": "ml",
+    "use": "employment",
+    "customer_facing": false,
+    "personal_data": true,
+    "provider": "P-03",
+    "built_in_house": false,
+    "autonomy": "suggest"
+   },
+   "evidence": {
+    "C04": "2026-05-20"
+   }
+  },
+  {
+   "id": "UC06",
+   "name": "Payments investigation agent",
+   "unit": "Retail Bank",
+   "sponsor": "Chief Operating Officer",
+   "owner": "Head of Payments",
+   "purpose": "Investigates disputed payments; can freeze a card or recall a payment on its own.",
+   "stage": "pilot",
+   "live_since": "2026-09-07",
+   "stage_since": "2026-09-07",
+   "usage": {
+    "target_users": 24,
+    "active": 15,
+    "days_a_week": 4,
+    "tasks_a_day": 2,
+    "positive": 0.82,
+    "minutes_saved_assumed": 18,
+    "rating_share": 0.12
+   },
+   "llm": {
+    "team": "payments",
+    "model": "strong",
+    "policy": "mask_pii",
+    "budget_usd": 90,
+    "input_tokens": 6400,
+    "output_tokens": 900,
+    "prompt": "Investigate disputed payment {n}: list the evidence, then the next step. Account {iban}."
+   },
+   "costs": {
+    "build_budget": 48000,
+    "build_actual": 50000,
+    "fixed_per_month": 1500
+   },
+   "benefit": {
+    "id": "B06",
+    "kpi_id": "K-DISPUTE-MIN",
+    "kpi": "minutes per disputed payment",
+    "type": "efficiency",
+    "direction": "down",
+    "baseline": 46.0,
+    "control_baseline": 46.2,
+    "target": 26.0,
+    "unit_value": 0.8,
+    "minutes_per_unit": 1,
+    "annual_claim": 80000,
+    "full_run_rate_from": "2027-01",
+    "treated": [
+     38.0,
+     33.0,
+     30.5
+    ],
+    "control": [
+     46.0,
+     45.8,
+     45.9
+    ]
+   },
+   "screening": {
+    "role": "provider_and_deployer",
+    "prohibited_practice": null,
+    "annex_iii_area": null,
+    "profiling": false,
+    "interacts_with_people": true,
+    "generates_synthetic_content": true,
+    "deepfake_published": false,
+    "emotion_recognition": "none"
+   },
+   "system": {
+    "type": "agent",
+    "use": "payments",
+    "customer_facing": false,
+    "personal_data": true,
+    "provider": "P-01",
+    "built_in_house": true,
+    "autonomy": "act",
+    "tools": [
+     {
+      "name": "read_transactions",
+      "permission": "read",
+      "used_90d": true
+     },
+     {
+      "name": "freeze_card",
+      "permission": "write",
+      "used_90d": true
+     },
+     {
+      "name": "recall_payment",
+      "permission": "payment",
+      "used_90d": true
+     },
+     {
+      "name": "email_customer",
+      "permission": "external",
+      "used_90d": false
+     }
+    ]
+   },
+   "evidence": {
+    "C02": "2026-08-20",
+    "C03": "2026-11-05",
+    "C11": "2026-08-10",
+    "C12": "2026-09-07"
+   }
+  },
+  {
+   "id": "UC07",
+   "name": "Life underwriting score",
+   "unit": "Insurance",
+   "sponsor": "Chief Underwriting Officer",
+   "owner": "Head of Life Underwriting",
+   "purpose": "Scores life-cover applicants and proposes a premium band; an underwriter confirms.",
+   "stage": "scaled",
+   "live_since": "2026-02-02",
+   "stage_since": "2026-06-01",
+   "risk_signoff": "2026-05-20",
+   "usage": {
+    "target_users": 28,
+    "active": 25,
+    "days_a_week": 4,
+    "tasks_a_day": 2,
+    "positive": 0.84,
+    "minutes_saved_assumed": 20,
+    "rating_share": 0.05
+   },
+   "llm": null,
+   "costs": {
+    "build_budget": 70000,
+    "build_actual": 72000,
+    "fixed_per_month": 2200
+   },
+   "benefit": {
+    "id": "B07",
+    "kpi_id": "K-UW-MIN",
+    "kpi": "underwriter minutes per application",
+    "type": "efficiency",
+    "direction": "down",
+    "baseline": 55.0,
+    "control_baseline": 55.0,
+    "target": 35.0,
+    "unit_value": 1.0,
+    "minutes_per_unit": 1,
+    "annual_claim": 160000,
+    "treated": [
+     52.0,
+     48.0,
+     44.0,
+     41.0,
+     39.0,
+     38.0,
+     37.0,
+     36.5,
+     36.2,
+     36.0
+    ],
+    "control": [
+     55.0,
+     54.9,
+     54.8,
+     54.8,
+     54.7,
+     54.7,
+     54.6,
+     54.6,
+     54.6,
+     54.6
+    ],
+    "validated": {
+     "from": "2026-07",
+     "to": "2026-11",
+     "cash_per_month": 5200
+    }
+   },
+   "screening": {
+    "role": "provider_and_deployer",
+    "prohibited_practice": null,
+    "annex_iii_area": "5c_life_health_insurance_pricing",
+    "profiling": true,
+    "interacts_with_people": false,
+    "generates_synthetic_content": false,
+    "deepfake_published": false,
+    "emotion_recognition": "none"
+   },
+   "system": {
+    "type": "ml",
+    "use": "life_health_insurance_pricing",
+    "customer_facing": false,
+    "personal_data": true,
+    "provider": "INTERNAL",
+    "built_in_house": true,
+    "autonomy": "act-with-approval"
+   },
+   "evidence": {
+    "C02": "2026-05-15",
+    "C03": "2026-11-05",
+    "C04": "2026-05-15",
+    "C11": "2026-01-15"
+   }
+  },
+  {
+   "id": "UC08",
+   "name": "Briefing assistant",
+   "unit": "Executive Office",
+   "sponsor": "Group Secretary",
+   "owner": "",
+   "purpose": "Prepares talking points and a first draft of briefing notes from internal documents.",
+   "stage": "pilot",
+   "live_since": "2026-08-31",
+   "stage_since": "2026-08-31",
+   "usage": {
+    "target_users": 12,
+    "active": 9,
+    "days_a_week": 2,
+    "tasks_a_day": 1,
+    "positive": 0.95,
+    "minutes_saved_assumed": 25,
+    "rating_share": 0.3
+   },
+   "llm": {
+    "team": "executive-office",
+    "model": "strong",
+    "policy": "mask_pii",
+    "budget_usd": 30,
+    "input_tokens": 9000,
+    "output_tokens": 1100,
+    "prompt": "Prepare talking points for meeting {n} from the notes below. List the sources."
+   },
+   "costs": {
+    "build_budget": 15000,
+    "build_actual": 14000,
+    "fixed_per_month": 1600
+   },
+   "benefit": {
+    "id": "B08",
+    "kpi_id": "K-BRIEF-H",
+    "kpi": "hours to prepare a briefing",
+    "type": "non_financial",
+    "direction": "down",
+    "baseline": 5.0,
+    "control_baseline": 5.0,
+    "target": 3.0,
+    "treated": [
+     4.2,
+     3.6,
+     3.3,
+     3.2
+    ],
+    "control": [
+     5.0,
+     5.0,
+     4.9,
+     5.0
+    ]
+   },
+   "screening": {
+    "role": "provider_and_deployer",
+    "prohibited_practice": null,
+    "annex_iii_area": null,
+    "profiling": false,
+    "interacts_with_people": true,
+    "generates_synthetic_content": true,
+    "deepfake_published": false,
+    "emotion_recognition": "none"
+   },
+   "system": {
+    "type": "genai",
+    "use": "internal-productivity",
+    "customer_facing": false,
+    "personal_data": false,
+    "provider": "P-01",
+    "built_in_house": true,
+    "autonomy": "suggest"
+   },
+   "evidence": {
+    "C04": "2026-08-20"
+   }
+  }
+ ],
+ "literacy": [
+  {
+   "role_group": "Customer advisers",
+   "staff": 60,
+   "trained": 52,
+   "measures": "e-learning and practice hour",
+   "high_risk": false
+  },
+  {
+   "role_group": "Life underwriters",
+   "staff": 28,
+   "trained": 26,
+   "measures": "workshop with the model owner",
+   "high_risk": true
+  },
+  {
+   "role_group": "Recruiters and hiring managers",
+   "staff": 30,
+   "trained": 11,
+   "measures": "e-learning",
+   "high_risk": true
+  },
+  {
+   "role_group": "Payments investigators",
+   "staff": 24,
+   "trained": 21,
+   "measures": "workshop",
+   "high_risk": false
+  }
+ ],
+ "act_evidence": [
+  {
+   "use_case": "UC01",
+   "obligations": [
+    "TR-INTERACT",
+    "TR-MARKING"
+   ],
+   "ref": "Release notes, August 2026"
+  },
+  {
+   "use_case": "UC02",
+   "obligations": [
+    "TR-INTERACT",
+    "TR-MARKING"
+   ],
+   "ref": "Release notes, August 2026"
+  },
+  {
+   "use_case": "UC04",
+   "obligations": [
+    "TR-INTERACT",
+    "TR-MARKING"
+   ],
+   "ref": "Release notes, July 2026"
+  },
+  {
+   "use_case": "UC06",
+   "obligations": [
+    "TR-INTERACT",
+    "TR-MARKING"
+   ],
+   "ref": "Release notes, September 2026"
+  },
+  {
+   "use_case": "UC07",
+   "obligations": [
+    "HR-DOC",
+    "HR-LOG",
+    "HR-OVERSIGHT",
+    "DEP-USE",
+    "DEP-MONITOR"
+   ],
+   "ref": "Model file LU-07"
+  }
+ ]
+}

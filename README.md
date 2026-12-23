@@ -2,12 +2,36 @@
 
 [![CI](https://github.com/flam7791/governed-ai-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/flam7791/governed-ai-platform/actions/workflows/ci.yml) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 
-A **reference deployment** that turns three prototypes into one operable service: an LLM
-gateway, an MCP evidence server and a governed multi-agent service, wired together with
-containers, secrets, monitoring and an end-to-end test that runs on every change.
+**Eight AI uses, six tools, one page for the board; and the platform they run on.**
 
-It is the answer to a practical question: *what does it take to move AI components from a
-laptop into something an organisation can run, watch and upgrade?*
+**[Try it in your browser](https://flam7791.github.io/governed-ai-platform/)**, nothing to install. The board page of the [Northwind story](https://github.com/flam7791/governed-ai-platform/tree/main/northwind): one fictional group, eight AI uses, six tools.
+
+**The problem.** Usage, value, law, control and cost are reported by different teams. The board sees five good reports and misses that the most popular AI is the one it has to stop.
+
+[![The board page: eight AI uses, each held at the first check it does not pass](docs/img/demo.png)](https://flam7791.github.io/governed-ai-platform/)
+
+**The result.** One fictional group runs through six tools, each using what the others produced, and CI fails if two of them contradict each other. Below that sits a reference deployment: gateway, evidence server and agents, in containers, with monitoring and an end-to-end test on every change.
+
+**The Northwind story, in order.** [One file](northwind/company.json) describes the group.
+[One script](northwind/run_case.py) takes it through the six tools at their [pinned versions](northwind/tools.env)
+and writes [the board's page](northwind/results/board.md).
+
+| Chapter | Question | What it takes from the others | Try it |
+|---|---|---|---|
+| 1 | [What do the models cost?](https://github.com/flam7791/governed-llm-gateway) | every task in the usage log, sent through the real gateway | [demo](https://flam7791.github.io/governed-llm-gateway/) |
+| 2 | [Do people use it?](https://github.com/flam7791/ai-adoption-tracker) | the usage log and the gateway's bill | [demo](https://flam7791.github.io/ai-adoption-tracker/) |
+| 3 | [Is it worth it?](https://github.com/flam7791/ai-value-realisation) | volumes from the log, run cost from the bill | [demo](https://flam7791.github.io/ai-value-realisation/) |
+| 4 | [Is it allowed?](https://github.com/flam7791/ai-act-readiness) | the same eight uses | [demo](https://flam7791.github.io/ai-act-readiness/) |
+| 5 | [Is it under control?](https://github.com/flam7791/bank-agent-control-tower) | the same eight systems and their volumes | [demo](https://flam7791.github.io/bank-agent-control-tower/) |
+| 6 | [Do our own rules work?](https://github.com/flam7791/policy-controls-lifecycle) | its November tests are read off chapters 1, 3, 4 and 5 | [demo](https://flam7791.github.io/policy-controls-lifecycle/) |
+
+CI runs the story on every change and fails if two tools contradict each other: requests against
+tasks, run costs, and which uses are prohibited or high-risk. One difference is known and left
+visible: chapter 4 lists transparency duties for assistants that staff use, while chapter 5 looks
+only at customer-facing ones. The model behind the gateway is a stand-in, so its cost follows the
+listed token sizes and prices.
+
+The platform underneath:
 
 | Component | Role in the platform |
 |---|---|
@@ -15,7 +39,7 @@ laptop into something an organisation can run, watch and upgrade?*
 | [policy-evidence-mcp](https://github.com/flam7791/policy-evidence-mcp) | Cited statistics and documents over MCP, with hybrid search |
 | [governed-agents](https://github.com/flam7791/governed-agents) | Specialist agents with a policy engine, approvals page, audit trail, metrics |
 
-> Independent project. The documents and the organisation in the scenarios are fictional.
+> Independent project. Every organisation in it is fictional.
 
 > **Part of a portfolio.** Implements platform component [C2][aief-c2] of the [AI engineering
 > framework][aief], at its *Operate* stage. [All repositories][aief-all].
